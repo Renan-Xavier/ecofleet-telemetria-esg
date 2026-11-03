@@ -1,0 +1,15 @@
+# Build & Packages
+backend/target/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Environment & Secrets
+.env
+.env.local
+.env*.local
+
+# OS Metadata & Logs
+.DS_Store
+Thumbs.db
+*.log

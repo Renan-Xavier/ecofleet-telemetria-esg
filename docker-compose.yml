@@ -1,0 +1,49 @@
+services:
+  database:
+    image: postgres:16-alpine
+    container_name: ecofleet-postgres
+    environment:
+      POSTGRES_DB: ecofleet
+      POSTGRES_USER: ecofleet_user
+      POSTGRES_PASSWORD: ecofleet_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecofleet_user -d ecofleet"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ecofleet-backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://database:5432/ecofleet
+      DATABASE_USER: ecofleet_user
+      DATABASE_PASS: ecofleet_password
+      DATABASE_DRIVER: org.postgresql.Driver
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+    ports:
+      - "8080:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ecofleet-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

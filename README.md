@@ -34,6 +34,30 @@ O **EcoFleet Manager** é uma plataforma corporativa Full Stack que audita cada 
 
 ---
 
+## 📸 Demonstração & Validação do Sistema
+
+### 1. Dashboard de Telemetria & Carbono ESG
+Visão consolidada com KPIs em tempo real (diesel total consumido, emissões de CO₂e no padrão GHG Protocol, contagem de desvios críticos e taxa de anomalias na frota), acompanhado de gráficos analíticos em Recharts:
+![Dashboard de Telemetria](docs/screenshots/01-dashboard-telemetria.png)
+
+### 2. Tabela de Lançamentos & Auditoria de Desvios
+Listagem de abastecimentos com histórico de odômetro, volume, valor por litro, rendimento apurado (km/l), pegada de carbono e classificação visual de auditoria (`NORMAL`, `ATENÇÃO` ou `CRÍTICO`), além de exportação para CSV e filtros dinâmicos:
+![Tabela de Abastecimentos e Auditoria](docs/screenshots/02-auditoria-abastecimentos.png)
+
+### 3. Modal de Lançamento com Validação em Tempo Real
+Interface de registro com cálculo de prévia instantânea de rendimento, estimativa de emissões de CO₂e e alertas automáticos caso a litragem ultrapasse a capacidade física do tanque do caminhão selecionado:
+![Modal de Registro de Abastecimento](docs/screenshots/03-modal-novo-abastecimento.png)
+
+### 4. Gestão da Frota & Metas Operacionais
+Visualização e controle dos veículos com tipo de rodagem (`TOCO`, `TRUCK`, `CARRETA`), capacidades volumétricas máximas de tanque e metas operacionais de km/l:
+![Gestão de Frotas e Metas](docs/screenshots/04-gestao-frota-metas.png)
+
+### 5. Validação de Testes Automatizados (JUnit 5 & Mockito)
+Bateria de 11 testes unitários aprovados com 100% de sucesso, cobrindo cálculo oficial de emissões GHG Protocol (Diesel S-10 a 2,671 kg CO₂e/L), integridade física de tanques e regras de detecção de fraudes:
+![Validação dos Testes Unitários](docs/screenshots/05-validacao-testes-junit.png)
+
+---
+
 ## 🏛️ Arquitetura da Solução
 
 ```mermaid

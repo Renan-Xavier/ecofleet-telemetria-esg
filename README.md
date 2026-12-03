@@ -1,4 +1,4 @@
-# EcoFleet Manager — Telemetria de Combustível & Carbono ESG (Escopo 3)
+# EcoFleet Manager — Telemetria, Carbono ESG & Criptografia Pós-Quântica (ML-DSA-65)
 
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
@@ -31,6 +31,7 @@ O **EcoFleet Manager** é uma plataforma corporativa Full Stack que audita cada 
 * **Detecção Instantânea de Anomalias de Consumo:** Compara o rendimento em km/l apurado com a meta histórica do veículo e classifica em `NORMAL`, `ATENÇÃO` ou `CRÍTICO` (disparando alertas automáticos em desvios acima de 30%).
 * **Inventário de Emissões no Padrão GHG Protocol Brasil:** Converte o consumo de Diesel B S-10 em kg e toneladas de CO₂e utilizando o fator oficial de **2,671 kg CO₂e por litro**.
 * **Painel Executivo & Exportação:** Dashboard com gráficos analíticos de tendência e botão para exportação do relatório de auditoria em CSV.
+* **Certificados de Auditoria ESG com Criptografia Pós-Quântica (ML-DSA-65):** Emissão e verificação de certificados de emissões e anomalias assinados com FIPS 204 (`ML-DSA-65` via Bouncy Castle) nos endpoints `/auditoria-esg/certificado`, `/auditoria-esg/verificar` e `/auditoria-esg/chave-publica`.
 
 ---
 

@@ -34,7 +34,8 @@ public class SecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/auth/login", "/auth/cadastro").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/dashboard/publico").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/dashboard/publico", "/auditoria-esg/chave-publica").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/auditoria-esg/verificar").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
                         .anyRequest().authenticated()
                 )
